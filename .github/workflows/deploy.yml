@@ -33,7 +33,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
 
       - name: Install dependencies
@@ -46,6 +46,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          # Keep dotfiles such as .well-known/ai-catalog.json. Since v4 the
+          # action leaves hidden files out unless this is set.
+          include-hidden-files: true
 
   deploy:
     name: Deploy
